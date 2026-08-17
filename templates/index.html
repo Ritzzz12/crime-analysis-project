@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chicago Crime Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+    <h2>
+        Crime<br>
+        Analytics
+    </h2>
+
+    <a href="#overview">Dashboard</a>
+
+    <a href="#case1">Case 1</a>
+
+    <a href="#case2">Case 2</a>
+
+    <a href="#case3">Case 3</a>
+
+    <a href="#case4">Case 4</a>
+
+    <a href="#crud">Crime Records</a>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main">
+
+
+<header>
+
+    <h1>Chicago Crime Analytics</h1>
+
+    <p>
+        Statistical Insights & Crime Pattern Detection
+    </p>
+
+</header>
+
+
+<!-- =====================================================
+     OVERVIEW
+===================================================== -->
+
+<section id="overview">
+
+<h2>Dashboard Overview</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+    <h3>Total Crimes</h3>
+
+    <p id="totalCrimes">
+        Loading...
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <h3>Most Frequent Crime</h3>
+
+    <p id="mostFrequentCrime">
+        Loading...
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <h3>Overall Arrest Rate</h3>
+
+    <p id="arrestRate">
+        Loading...
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <h3>Highest Crime Month</h3>
+
+    <p id="highestCrimeMonth">
+        Loading...
+    </p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CASE 1
+===================================================== -->
+
+<section id="case1">
+
+<h2>Use Case 1 — Load & Clean Data</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+    <h3>Total Rows</h3>
+
+    <p id="case1Rows">
+        Loading...
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <h3>Total Columns</h3>
+
+    <p id="case1Columns">
+        Loading...
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <h3>Unique Crime Types</h3>
+
+    <p id="uniqueCrimeTypes">
+        Loading...
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <h3>Date Anomalies</h3>
+
+    <p id="dateAnomalies">
+        Loading...
+    </p>
+
+</div>
+
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Missing Value Analysis</h3>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Column</th>
+
+<th>Missing Count</th>
+
+<th>Missing %</th>
+
+</tr>
+
+</thead>
+
+<tbody id="missingTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Columns With More Than 50% Missing</h3>
+
+<div id="columnsAbove50">
+
+</div>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Generated Features</h3>
+
+<div class="feature-box">
+
+<span>Year</span>
+
+<span>Month</span>
+
+<span>DayOfWeek</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CASE 2
+===================================================== -->
+
+<section id="case2">
+
+<h2>Use Case 2 — Crime Analysis</h2>
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>Crime per Year</h3>
+
+<canvas id="crimeYearChart"></canvas>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Top 10 Crime Categories</h3>
+
+<canvas id="crimeCategoryChart"></canvas>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Arrest Rate by Year</h3>
+
+<canvas id="arrestYearChart"></canvas>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Top 10 Community Areas</h3>
+
+<canvas id="communityChart"></canvas>
+
+</div>
+
+
+</div>
+
+
+<div class="chart-card large">
+
+<h3>
+Crime Frequency by Month and Day of Week
+</h3>
+
+<div class="table-container">
+
+<table id="heatmapTable">
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CASE 3
+===================================================== -->
+
+<section id="case3">
+
+<h2>
+Use Case 3 — Statistical Insights
+</h2>
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>Crime Intensity by Hour</h3>
+
+<canvas id="hourChart"></canvas>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Community Area Statistics</h3>
+
+<div id="statistics">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Community Area Outliers</h3>
+
+<div id="outliers">
+
+</div>
+
+</div>
+
+
+<div class="chart-card large">
+
+<h3>
+Crime Feature Correlation Matrix
+</h3>
+
+<div class="table-container">
+
+<table id="correlationTable">
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CASE 4
+===================================================== -->
+
+<section id="case4">
+
+<h2>
+Use Case 4 — MySQL Reporting & Integration
+</h2>
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>Crime Count per Year</h3>
+
+<canvas id="case4YearChart"></canvas>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Top 5 Crime Types & Percentages</h3>
+
+<canvas id="case4CategoryChart"></canvas>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Arrest Count per Year</h3>
+
+<canvas id="case4ArrestChart"></canvas>
+
+</div>
+
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>MySQL Stored Views</h3>
+
+<div class="feature-box">
+
+<span>vw_crime_yearly</span>
+
+<span>vw_crime_by_category</span>
+
+</div>
+
+</div>
+
+
+<div class="chart-card">
+
+<h3>Case 4 Integration</h3>
+
+<p>
+The dashboard reads the MySQL stored views into
+Pandas DataFrames and visualizes the SQL results.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CRUD
+===================================================== -->
+
+<section id="crud">
+
+<h2>
+Crime Records Management
+</h2>
+
+
+<button
+    class="add-button"
+    onclick="openAddForm()">
+
+    + Add Crime
+
+</button>
+
+
+<div class="table-container">
+
+<table>
+
+<thead id="crimeHead">
+
+</thead>
+
+<tbody id="crimeTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div
+    id="crimeModal"
+    class="modal">
+
+<div class="modal-content">
+
+
+<h2 id="modalTitle">
+Add Crime
+</h2>
+
+
+<form id="crimeForm">
+
+<div
+    id="formFields"
+    class="form-grid">
+
+</div>
+
+
+<div class="modal-buttons">
+
+<button
+    type="submit"
+    class="save-button">
+
+    Save
+
+</button>
+
+
+<button
+    type="button"
+    class="cancel-button"
+    onclick="closeForm()">
+
+    Cancel
+
+</button>
+
+</div>
+
+
+</form>
+
+
+</div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+
+</body>
+
+</html>

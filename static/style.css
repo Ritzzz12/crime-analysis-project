@@ -1,0 +1,592 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f6f9;
+
+    color: #222;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    width: 250px;
+
+    height: 100vh;
+
+    background: #111827;
+
+    color: white;
+
+    padding: 30px 20px;
+
+}
+
+
+.sidebar h2 {
+
+    font-size: 28px;
+
+    margin-bottom: 40px;
+
+}
+
+
+.sidebar a {
+
+    display: block;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 15px;
+
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+
+}
+
+
+.sidebar a:hover {
+
+    background: #374151;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    margin-left: 250px;
+
+    padding: 40px;
+
+}
+
+
+header h1 {
+
+    font-size: 38px;
+
+    margin-bottom: 5px;
+
+}
+
+
+header p {
+
+    color: #666;
+
+    font-size: 20px;
+
+}
+
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+section {
+
+    margin-top: 60px;
+
+}
+
+
+section h2 {
+
+    font-size: 30px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.08);
+
+}
+
+
+.card h3 {
+
+    color: #666;
+
+}
+
+
+.card p {
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   CHART GRID
+===================================================== */
+
+.chart-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.chart-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.08);
+
+}
+
+
+.chart-card canvas {
+
+    width: 100% !important;
+
+    height: 350px !important;
+
+}
+
+
+.chart-card.large canvas {
+
+    height: 450px !important;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-container {
+
+    overflow-x: auto;
+
+    width: 100%;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+}
+
+
+th,
+td {
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+
+th {
+
+    background: #111827;
+
+    color: white;
+
+}
+
+
+tr:nth-child(even) {
+
+    background: #f8f8f8;
+
+}
+
+
+/* =====================================================
+   FEATURE TAGS
+===================================================== */
+
+.feature-box {
+
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.feature-box span,
+.tag {
+
+    background: #e5e7eb;
+
+    padding: 10px 15px;
+
+    border-radius: 20px;
+
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.stat-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 12px;
+
+    border-bottom: 1px solid #ddd;
+
+}
+
+
+.outlier {
+
+    padding: 12px;
+
+    margin-bottom: 8px;
+
+    background: #fef2f2;
+
+    border-radius: 8px;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.add-button {
+
+    background: #111827;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    margin-bottom: 20px;
+
+}
+
+
+.edit-button {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 7px 12px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    margin-right: 5px;
+
+}
+
+
+.delete-button {
+
+    background: #dc2626;
+
+    color: white;
+
+    border: none;
+
+    padding: 7px 12px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 1000;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        rgba(0,0,0,0.6);
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.modal-content {
+
+    background: white;
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+}
+
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.form-grid label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+}
+
+
+.form-grid input {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+}
+
+
+.modal-buttons {
+
+    margin-top: 25px;
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.save-button {
+
+    background: #16a34a;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+}
+
+
+.cancel-button {
+
+    background: #6b7280;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .chart-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+    }
+
+
+    .main {
+
+        margin-left: 0;
+
+        padding: 20px;
+
+    }
+
+
+    .cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+.chart-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+.chart-card.large canvas {
+    height: 400px !important;
+}
